@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { useState, useRef } from "react";
 
 import Contact from "../components/contact";
-import NewsletterModal from "../components/newsletterModal";
 
 import './cssFiles/home.css';
 
@@ -84,8 +83,8 @@ const Home = () => {
               );
             })}
 
-            <button className="carousel-nav-button prev" onClick={goToPrev}>&#10094;</button>
-            <button className="carousel-nav-button next" onClick={goToNext}>&#10095;</button>
+            <button className="carousel-nav-button prev" aria-label="Previous photo" onClick={goToPrev}>&#10094;</button>
+            <button className="carousel-nav-button next" aria-label="Next photo" onClick={goToNext}>&#10095;</button>
           </div>
 
           <div className="hero-text">
@@ -228,10 +227,6 @@ const Home = () => {
       
       <section className="newsletter-cta-section">
         <Contact />
-      </section>
-
-      <section>
-        <NewsletterModal />
       </section>
     </div>
   );

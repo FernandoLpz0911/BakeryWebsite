@@ -1,5 +1,5 @@
 .footer {
-  background-color: #f770a0; 
+  background-color: #C2185B; 
   color: white;
   padding: 20px 0; 
   text-align: center; 
@@ -55,28 +55,10 @@
 
 .copyright-text {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.8);
+  color: #FFFFFF;
   margin: 0;
 }
 
-.newsletter-email-input {
-    flex-grow: 1;
-    padding: 8px 18px;
-    border: none;
-    outline: none;
-    font-size: 1rem;
-    color: #333;
-}
-
-.footer-link {
+.footer .nav-link {
     color: #FFFFFF;
-    text-decoration: none;
-    font-weight: 500;
-    padding: 8px 0;
-    transition: color 0.2s ease-in-out;
-    font-size: 0.8rem;
-}
-
-.footer-link:hover {
-    color: #F8F8F8;
 }

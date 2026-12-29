@@ -27,7 +27,7 @@
 
 .product-grid-order-page {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 40px;
     justify-content: center;
 }
@@ -81,9 +81,21 @@
     font-family: 'Lobster', cursive;
 }
 
+.menu-message {
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+    .order-main-content {
+        margin: 16px;
+        padding: 30px 10px;
+    }
+}
+
 .back-button {
     display: inline-block;
-    background-color: #F48FB1;
+    background-color: #C2185B;
     color: #FFFFFF;
     padding: 12px 25px;
     border-radius: 8px;
@@ -96,5 +108,5 @@
 }
 
 .back-button:hover {
-    background-color: #E91E63;
+    background-color: #AD1457;
 }

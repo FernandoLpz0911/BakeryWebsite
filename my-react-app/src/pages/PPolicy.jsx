@@ -1,14 +1,12 @@
-import React from 'react';
-
 const PrivacyPolicy = () => {
   return (
     <div style={{ padding: '20px', maxWidth: '800px', margin: 'auto' }}>
       <h1>Privacy Policy for Dulce Tentaciones</h1>
-      <p>Effective Date: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+      <p>Effective Date: July 31, 2025</p>
 
       <h2>Introduction</h2>
       <p>
-        Dulce Tentaciones ("we," "our," or "us") operates the website DulceTentactiones.com. This Privacy Policy explains how we collect, use, and disclose information when you visit our website.
+        Dulce Tentaciones ("we," "our," or "us") operates this website. This Privacy Policy explains how we collect, use, and disclose information when you visit our website.
       </p>
 
       <h2>Information We Collect</h2>
@@ -66,7 +64,7 @@ const PrivacyPolicy = () => {
       </p>
       <ul>
         <li>By email: ourdulcetentaciones@gmail.com</li>
-        <li>By leaving a message the contact Page</li>
+        <li>By leaving a message on the contact page</li>
       </ul>
     </div>
   );

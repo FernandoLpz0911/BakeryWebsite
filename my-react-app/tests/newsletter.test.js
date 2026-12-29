@@ -46,6 +46,13 @@ test('rejects a bad email without calling Brevo', async () => {
   assert.equal(send.mock.callCount(), 0);
 });
 
+test('does not sign up a bot that fills in the hidden field', async () => {
+  const send = mock.method(globalThis, 'fetch', async () => new Response(null, { status: 201 }));
+  const result = await call('POST', { email: 'ana@example.com', website: 'spam.example' });
+  assert.equal(result.status, 200);
+  assert.equal(send.mock.callCount(), 0);
+});
+
 test('only accepts POST', async () => {
   assert.equal((await call('GET')).status, 405);
 });

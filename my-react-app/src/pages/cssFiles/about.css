@@ -65,7 +65,7 @@
 
 .about-shop-cta-button {
     display: inline-block;
-    background-color: #E91E63;
+    background-color: #C2185B;
     color: #FFFFFF;
     padding: 15px 30px;
     border-radius: 8px;
@@ -101,7 +101,7 @@
 
 .philosophy-points-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 30px;
     max-width: 1000px;
     margin: 0 auto;

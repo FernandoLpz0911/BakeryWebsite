@@ -19,7 +19,7 @@
 
 
 .hero-section {
-    padding: 60px 0px;
+    padding: 60px 16px;
     color: #374151;
     border-radius: 8px;
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
@@ -33,10 +33,11 @@
     margin:auto;
     position: relative;
     width: 100%;
-    max-width: 500px;
-    height: 300px;
+    max-width: 540px;
+    height: 340px;
     border-radius: 12px;
     padding: 20px;
+    box-sizing: border-box;
     overflow: hidden;
 }
 
@@ -127,7 +128,7 @@
 
 .hero-cta-button {
     display: inline-block;
-    background-color: #E91E63;
+    background-color: #C2185B;
     color: #FFFFFF;
     padding: 15px 30px;
     border-radius: 8px;
@@ -148,7 +149,7 @@
 
 .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
@@ -195,7 +196,7 @@
 
 .product-cta-button {
     display: inline-block;
-    background-color: #F48FB1;
+    background-color: #C2185B;
     color: #FFFFFF;
     padding: 10px 20px;
     border-radius: 5px;
@@ -206,7 +207,7 @@
 }
 
 .product-cta-button:hover {
-    background-color: #E91E63;
+    background-color: #AD1457;
 }
 
 .about-us-section {
@@ -245,7 +246,7 @@
 .learn-more-button {
     display: inline-block;
     text-align: center;
-    background-color: #E91E63;
+    background-color: #C2185B;
     color: #FFFFFF;
     padding: 12px 25px;
     border-radius: 5px;
@@ -266,7 +267,7 @@
 
 .occasion-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
@@ -313,7 +314,7 @@
 
 .occasion-cta-button {
     display: inline-block;
-    background-color: #F48FB1;
+    background-color: #C2185B;
     color: #FFFFFF;
     padding: 10px 20px;
     border-radius: 5px;
@@ -324,7 +325,7 @@
 }
 
 .occasion-cta-button:hover {
-    background-color: #E91E63;
+    background-color: #AD1457;
 }
 
 .newsletter-description {

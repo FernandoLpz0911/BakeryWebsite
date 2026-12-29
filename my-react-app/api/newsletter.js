@@ -15,6 +15,11 @@ export default async function handler(req, res) {
     return res.status(400).json({ message: 'Please enter a valid email.' });
   }
 
+  // A hidden field that only bots fill in. Answer as if it worked.
+  if (req.body?.website) {
+    return res.status(200).json({ message: 'Confirmation email sent!' });
+  }
+
   const apiKey = process.env.BREVO_API_KEY;
   const site = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (!apiKey || !site) {

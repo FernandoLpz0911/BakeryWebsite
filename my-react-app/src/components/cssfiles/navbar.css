@@ -28,7 +28,7 @@
 }
 
 .nav-link {
-    color: #FFFFFF;
+    color: #6D0B3D;
     text-decoration: none;
     font-weight: 500;
     padding: 8px 0;
@@ -38,7 +38,7 @@
 }
 
 .nav-link:hover {
-    color: #F8F8F8;
+    color: #3F0623;
 }
 
 .bakery-logo {
@@ -71,4 +71,33 @@
     align-items: center;
     gap: 32px;
     margin-left: auto;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        height: auto;
+    }
+
+    .navbar-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 6px 12px;
+    }
+
+    .navbar-container > a {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-left-group,
+    .nav-right-group {
+        gap: 14px;
+        margin: 0 7px;
+    }
+
+    .nav-link {
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
 }

@@ -17,6 +17,7 @@ body, #root, .app-container {
 
 .newsletter-email-input {
     flex-grow: 1;
+    min-width: 0;
     padding: 12px 18px;
     border: none;
     font-size: 1rem;
@@ -28,7 +29,7 @@ body, #root, .app-container {
 .content-wrapper {
     max-width: 1000px;
     margin: 0 auto;
-    padding: 0 50px;
+    padding: 0 clamp(16px, 5vw, 50px);
     box-sizing: border-box;
 }
 
@@ -69,7 +70,7 @@ body, #root, .app-container {
 
 
 .newsletter-submit-button {
-    background-color: #C2185B;
+    background-color: #880E4F;
     color: #FFFFFF;
     padding: 12px 20px;
     border: none;
@@ -79,5 +80,34 @@ body, #root, .app-container {
 }
 
 .newsletter-submit-button:hover {
-    background-color: #AD1457;
+    background-color: #6D0B3D;
+}
+
+.newsletter-form {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.form-status {
+    min-height: 1.5em;
+}
+
+.message-page {
+    text-align: center;
+    padding: 40px 20px 80px;
+    min-height: 50vh;
+}
+
+.hidden-field {
+    position: absolute;
+    left: -9999px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }

@@ -1,6 +1,6 @@
 
 .submit-inquiry-button {
-  background-color: #ff69b4;
+  background-color: #C2185B;
   color: white;
   padding: 14px 25px;
   border: none;
@@ -16,19 +16,9 @@
 }
 
 .submit-inquiry-button:hover {
-  background-color: #e05c9f;
+  background-color: #AD1457;
   transform: translateY(-2px);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-}
-
-.submit-inquiry-button.success {
-    background-color: #28a745; 
-    cursor: not-allowed;
-}
-
-.submit-inquiry-button.fail {
-    background-color: #dc3545;
-    cursor: not-allowed;
 }
 
 .submit-inquiry-button[disabled] {
@@ -92,7 +82,8 @@
 
 .contact-form-wrapper {
     flex: 1;
-    min-width: 300px;
+    min-width: min(300px, 100%);
+    box-sizing: border-box;
     background-color: #ffcee2;
     padding: 30px;
     border-radius: 10px;
@@ -174,4 +165,20 @@
     margin: 5px;
     margin-bottom: 0;
     color: #4B5563;
+}
+.contact-status {
+    min-height: 1.5em;
+    margin: 5px 0 0;
+    color: #880E4F;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .contact-page-container {
+        padding: 20px 0;
+    }
+
+    .contact-form-wrapper {
+        padding: 20px;
+    }
 }
