@@ -20,11 +20,6 @@ const PrivacyPolicy = () => {
         This data is typically collected through analytics tools (e.g., Google Analytics).
       </p>
 
-      <h3>Newsletter Subscription</h3>
-      <p>
-        If you choose to sign up for our newsletter, we collect your email address. This information is used solely for sending you updates, promotions, and news related to Dulce Tentaciones. You can unsubscribe at any time.
-      </p>
-
       <h2>How We Use Your Information</h2>
       <p>We use the collected data for various purposes:</p>
       <ul>

@@ -1,9 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState, useRef } from "react";
 
-import Contact from "../components/contact";
-import NewsletterModal from "../components/newsletterModal";
-
 import './cssFiles/home.css';
 
 const Home = () => {
@@ -224,14 +221,6 @@ const Home = () => {
             </Link>
           </div>
         </div>
-      </section>
-      
-      <section className="newsletter-cta-section">
-        <Contact />
-      </section>
-
-      <section>
-        <NewsletterModal />
       </section>
     </div>
   );

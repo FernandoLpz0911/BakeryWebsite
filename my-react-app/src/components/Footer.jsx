@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom';
 import './cssfiles/footer.css';
 
-import Contact from "../components/contact";
-
 const Footer = () => {
   const currentYear = new Date().getFullYear(); // get year as we update the footer
 
