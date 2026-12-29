@@ -124,13 +124,11 @@ const Contact = () => {
 
               <div className="contact-details-grid">
                 <div className="detail-item">
-                  <span className="detail-icon">✉️</span>
                   <h3 className="detail-label">Email Us</h3>
                   <p className="detail-value"><a href="mailto:ourdulcetentaciones@gmail.com" className="contact-link">ourdulcetentaciones@gmail.com</a></p>
                 </div>
 
                 <div className="detail-item">
-                  <span className="detail-icon">⏰</span>
                   <h3 className="detail-label">Business Hours</h3>
                   <p className="detail-value">Mon - Fri: 4 PM - 8 PM</p>
                   <p className="detail-value">Sat: 11 AM - 6 PM</p>
