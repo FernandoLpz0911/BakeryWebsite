@@ -1,14 +1,12 @@
 import { useState, useEffect } from "react";
+import useNewsletter from "./useNewsletter";
 import "./newsletter.css";
 
-const API_KEY = import.meta.env.VITE_API_KEY;
-
 export default function NewsletterModal() {
-  const [formData, setFormData] = useState({ email: "" });
-  const [status, setStatus] = useState(null);
+  const { email, setEmail, status, signUp } = useNewsletter();
   const [isOpen, setIsOpen] = useState(false);
 
-  // Check localStorage to see if the modal was shown before
+  // Show the popup once per visit.
   useEffect(() => {
     const hasSeenPopup = sessionStorage.getItem("newsletterPopupSeen");
 
@@ -16,50 +14,11 @@ export default function NewsletterModal() {
       const timer = setTimeout(() => {
         setIsOpen(true);
         sessionStorage.setItem("newsletterPopupSeen", "true");
-      }, 10000); // 10 seconds delay before showing pop=up
+      }, 10000);
 
       return () => clearTimeout(timer);
     }
   }, []);
-
-  const handleChange = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus("Submitting...");
-
-    const response = await fetch(
-      "https://api.brevo.com/v3/contacts/doubleOptinConfirmation",
-      {
-        method: "POST",
-        headers: {
-          "api-key": API_KEY,
-          "Content-Type": "application/json",
-          accept: "application/json",
-        },
-        body: JSON.stringify({
-          email: formData.email,
-          includeListIds: [3],
-          updateEnabled: true,
-          templateId: 3,
-          redirectionUrl: "https://google.com",
-        }),
-      }
-    );
-
-    if (response.ok) {
-      setStatus("Confirmation email sent!");
-      setFormData({ email: "" });
-    } else {
-      const error = await response.json();
-      setStatus(`Failed: ${error.message || "Unknown error"}`);
-    }
-  };
 
   if (!isOpen) return null;
 
@@ -75,7 +34,7 @@ export default function NewsletterModal() {
           sweet surprises baked just for you.
         </p>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={signUp}>
           <div className="emailAndButton">
             <label htmlFor="email" style={{ display: "none" }}>
               Email Address
@@ -86,8 +45,8 @@ export default function NewsletterModal() {
               id="email"
               name="email"
               placeholder="email@example.com"
-              value={formData.email}
-              onChange={handleChange}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
               style={{ boxShadow: "0 8px 20px rgba(0, 0, 0, 0.25)" }}
             />

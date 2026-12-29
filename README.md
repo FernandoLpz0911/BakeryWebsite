@@ -6,7 +6,7 @@ Site: https://bakery-website-five-orpin.vercel.app
 
 Visitors can look through the menu, read about the bakery, sign up for the newsletter and send an order request from the contact page.
 
-The site is React with Vite. The menu comes from Sanity, so the owner can change items and prices without touching the code. Contact messages go through EmailJS and newsletter signups go through Brevo.
+The site is React with Vite. The menu comes from Sanity, so the owner can change items and prices without touching the code. Contact messages go through EmailJS and newsletter signups go through a small server function in `my-react-app/api` that talks to Brevo.
 
 We also planned a Spanish version, but it is not built yet.
 
@@ -18,6 +18,8 @@ npm install
 npm run dev
 ```
 
-The newsletter form needs a Brevo key in `my-react-app/.env` as `VITE_API_KEY`. Vite puts that key in the public build, so do not publish with a key that matters.
+That runs the site without the newsletter form. To run both, use `npx vercel dev` instead and put a Brevo key in `my-react-app/.env` as `BREVO_API_KEY`. On Vercel, set the same variable in the project settings. The key stays on the server and never reaches the browser.
+
+`npm test` checks the newsletter function and `npm run lint` checks the code style.
 
 The Sanity menu editor is a separate project in `my-react-app/bakerywebsite`.
