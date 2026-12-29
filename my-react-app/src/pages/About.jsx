@@ -22,7 +22,7 @@ const App = () => {
                       </p>
                       
                       <p className="about-intro-paragraph">
-                          What began as a simple dream in my cozy kitchen has blossomed into Dulce Tentaciones – a dream
+                          What began as a simple dream in my cozy kitchen has blossomed into Dulce Tentaciones, a dream
                           come true, to be able to bake and share my passion to the world with many supporters and friends.
                           Thank you for being part of this sweet journey!
                       </p>

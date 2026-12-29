@@ -30,24 +30,11 @@
 .nav-link {
     color: #FFFFFF;
     text-decoration: none;
-    font-weight: 500; /* Reverted to 500 for better legibility */
+    font-weight: 500;
     padding: 8px 0;
     transition: color 0.2s ease-in-out;
-    font-size: 0.95rem; /* Reverted to 0.95rem or slightly larger like 1rem */
-    /*
-      Choose one of these font-family options:
-      Option 1: A simple, clean sans-serif (e.g., 'Roboto', 'Open Sans', 'Lato')
-      font-family: 'Open Sans', sans-serif;
-      
-      Option 2: A slightly more rounded/friendly sans-serif (e.g., 'Quicksand', 'Nunito')
-      font-family: 'Quicksand', sans-serif;
-
-      Option 3: A classic, elegant serif that can feel "sweet" (e.g., 'Lora', 'Playfair Display' - might be less common for nav)
-      font-family: 'Lora', serif;
-
-      For now, I'll put a common, readable font:
-    */
-    font-family: 'Inter', sans-serif; /* A modern, highly readable sans-serif */
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
 }
 
 .nav-link:hover {
@@ -57,7 +44,7 @@
 .bakery-logo {
     color: #FFFFFF;
     text-decoration: none;
-    font-family: 'Lobster', cursive; /* Keep 'Lobster' for the logo */
+    font-family: 'Lobster', cursive;
     font-size: 1rem;
     font-weight: normal;
     position: static;
@@ -69,8 +56,8 @@
 }
 
 .bakery-image {
-    height: 55px; /* Adjusted for better visibility */
-    width: auto; /* Maintain aspect ratio */
+    height: 55px;
+    width: auto;
 }
 
 
