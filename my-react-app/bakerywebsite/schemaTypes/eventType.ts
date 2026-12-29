@@ -11,10 +11,33 @@ export const eventType = defineType({
       validation: Rule => Rule.required()
     }),
     defineField({
+      name: 'nameEs',
+      title: 'Name in Spanish',
+      type: 'string',
+      description: 'The Spanish site shows the English name if this is empty.'
+    }),
+    defineField({
       name: 'description',
       type: 'string',
       validation: Rule => Rule.required()
-    }),    
+    }),
+    defineField({
+      name: 'descriptionEs',
+      title: 'Description in Spanish',
+      type: 'string'
+    }),
+    defineField({
+      name: 'allergens',
+      type: 'string',
+      description: 'For example: milk, eggs, wheat'
+    }),
+    defineField({
+      name: 'available',
+      title: 'On the menu',
+      type: 'boolean',
+      description: 'Turn this off to hide the item without deleting it.',
+      initialValue: true
+    }),
     defineField({
       name: 'price',
       type: 'string',

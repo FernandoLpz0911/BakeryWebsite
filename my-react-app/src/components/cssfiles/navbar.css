@@ -101,3 +101,33 @@
         white-space: nowrap;
     }
 }
+
+.nav-languages {
+    display: flex;
+    margin-left: 24px;
+}
+
+.nav-languages button {
+    min-width: 40px;
+    min-height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: #6D0B3D;
+    font: 500 0.85rem 'Inter', sans-serif;
+    cursor: pointer;
+}
+
+.nav-languages button[aria-pressed="true"] {
+    background: #FFFFFF;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .nav-languages {
+        position: absolute;
+        top: 12px;
+        right: 8px;
+        margin: 0;
+    }
+}

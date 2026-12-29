@@ -1,89 +1,73 @@
-import { useState, useEffect } from "react"
-import client from "../client"
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
+import client from '../client';
+import { useLanguage } from '../language';
 import './cssFiles/foodDisplay.css';
 
+const MENU = `*[_type == "item"] {
+  _id, name, nameEs, description, descriptionEs, price, allergens, available,
+  "image": image.asset->url
+}`;
 
 const FoodDisplay = () => {
+  const { language, text: { menu: text } } = useLanguage();
   const [entries, setEntries] = useState([]);
   const [status, setStatus] = useState('loading');
 
-  // Perform a fetch operation to retrieve the menu entries from Sanity.io
   useEffect(() => {
-    client.fetch(
-      `*[_type == "item"] {
-        _id,
-        name,
-        description,
-        price,
-        image {
-          asset -> {
-            _id,
-            url
-          }
-        }
-      }`
-    ).then((data) => {
-      setEntries(data);
-      setStatus('ready');
-    })
-    .catch((error) => {
-      console.error('Could not load the menu', error);
-      setStatus('failed');
-    });
+    client.fetch(MENU)
+      .then((data) => {
+        // Items from before there was a switch have no value and stay on the menu.
+        setEntries(data.filter((item) => item.available !== false));
+        setStatus('ready');
+      })
+      .catch((error) => {
+        console.error('Could not load the menu', error);
+        setStatus('failed');
+      });
   }, []);
 
+  // An item without a translation shows in English.
+  const inLanguage = (item, field) => (language === 'es' && item[`${field}Es`]) || item[field];
+
   return (
-    <>
-      <div className="order-page-container">
+    <div className="order-page-container">
+      <main className="order-main-content">
+        <h1 className="order-page-header">{text.heading}</h1>
 
-        <main className="order-main-content">
-          <div className="content-wrapper"> 
+        {status === 'loading' && <p className="menu-message" role="status">{text.loading}</p>}
+        {(status === 'failed' || (status === 'ready' && entries.length === 0)) && (
+          <p className="menu-message" role="alert">
+            {status === 'failed' ? text.failed : text.empty} <Link to="/Contact">{text.message}</Link>
+          </p>
+        )}
 
-            <h1 className="order-page-header">Explore Our Baked Goods</h1>
-            
-            {status === 'loading' && <p className="menu-message" role="status">Loading the menu...</p>}
-            {status === 'failed' && (
-              <p className="menu-message" role="alert">
-                The menu could not be loaded. Please refresh the page, or <Link to="/Contact">ask us</Link> what
-                is baking today.
-              </p>
-            )}
-            {status === 'ready' && entries.length === 0 && (
-              <p className="menu-message">
-                Nothing on the menu right now. <Link to="/Contact">Send us a message</Link> for a custom order.
-              </p>
-            )}
-
-            <div className="product-grid-order-page">
-
-            {entries.map((item) => (
-              <div key={item._id} className="product-card-order-page">
-                {item.image?.asset?.url && (
-                  <img
-                    src={`${item.image.asset.url}?w=600&auto=format`}
-                    alt={item.name}
-                    className="product-image-order-page"
-                    loading="lazy"
-                  />
-                )}
-
-                <h3 className="product-name-order-page">{item.name}</h3>
-                <p className="product-description-order-page">{item.description}</p>
-                <div className="product-price-order-page">{item.price}</div>
-
-              </div>
-            ))}
-
-          </div>
-            <div style={{ textAlign: 'center', marginTop: '40px' }}>
-                <Link to="/" className="back-button">Back to Home</Link>
+        <div className="product-grid-order-page">
+          {entries.map((item) => (
+            <div key={item._id} className="product-card-order-page">
+              {item.image && (
+                <img src={`${item.image}?w=600&auto=format`} alt="" className="product-image-order-page" loading="lazy" />
+              )}
+              <h2 className="product-name-order-page">{inLanguage(item, 'name')}</h2>
+              <p className="product-description-order-page">{inLanguage(item, 'description')}</p>
+              {item.allergens && <p className="product-description-order-page">{text.allergens}: {item.allergens}</p>}
+              <div className="product-price-order-page">{item.price}</div>
+              <Link
+                to={`/Contact?item=${encodeURIComponent(inLanguage(item, 'name'))}`}
+                aria-label={`${text.order}: ${inLanguage(item, 'name')}`}
+                className="product-order-button"
+              >
+                {text.order}
+              </Link>
             </div>
-          </div> 
-        </main> 
-      </div>
-    </>
+          ))}
+        </div>
+
+        <div style={{ textAlign: 'center', marginTop: '40px' }}>
+          <Link to="/" className="back-button">{text.back}</Link>
+        </div>
+      </main>
+    </div>
   );
 };
 

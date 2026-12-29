@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../language';
 
 import './cssFiles/about.css';
 
-const App = () => {
+const About = () => {
+  const { text: { about: text } } = useLanguage();
   return (
     <>
       <div className="about-page-container">
@@ -10,52 +12,30 @@ const App = () => {
 
           <section className="about-intro-section section-padded">
             <div className="content-wrapper">
-              <h1 className="about-page-heading">The Story of Dulce Tentaciones</h1>
+              <h1 className="about-page-heading">{text.heading}</h1>
               
               <div className="about-intro-content">
                   <div className="about-intro-text">
-
-                      <p className="about-intro-paragraph">
-                          Welcome to Dulce Tentaciones! My name is Maria Rodriguez, and this bakery is my passion project,
-                          born from a lifelong love affair with baking. Every cookie, cake, and pastry you find here is a
-                          labor of love, baked from the heart, one delicious batch at a time.
-                      </p>
-                      
-                      <p className="about-intro-paragraph">
-                          What began as a simple dream in my cozy kitchen has blossomed into Dulce Tentaciones, a dream
-                          come true, to be able to bake and share my passion to the world with many supporters and friends.
-                          Thank you for being part of this sweet journey!
-                      </p>
-
+                    {text.story.map((part) => <p key={part} className="about-intro-paragraph">{part}</p>)}
                   </div>
               </div>
               
-              <Link to="/FoodDisplay" className="about-shop-cta-button">Explore Our Sweets</Link>
+              <Link to="/FoodDisplay" className="about-shop-cta-button">{text.link}</Link>
 
             </div>
           </section>
 
           <section className="about-philosophy-section section-padded">
             <div className="content-wrapper">
-                <h2 className="philosophy-heading">Our Philosophy</h2>
+                <h2 className="philosophy-heading">{text.philosophy}</h2>
 
                 <div className="philosophy-points-grid">
-
-                    <div className="philosophy-card">
-                        <h3>Baked with Passion</h3>
-                        <p>Every ingredient is chosen for its quality, and every recipe refined with immense care and dedication, ensuring perfection in every bite.</p>
+                  {text.points.map((point) => (
+                    <div key={point.title} className="philosophy-card">
+                      <h3>{point.title}</h3>
+                      <p>{point.text}</p>
                     </div>
-
-                    <div className="philosophy-card">
-                        <h3>Homemade Comfort</h3>
-                        <p>We believe in bringing the genuine warmth and nostalgic joy of truly homemade goodness directly from our kitchen to your home.</p>
-                    </div>
-
-                    <div className="philosophy-card">
-                        <h3>Sweet Moments</h3>
-                        <p>Our purpose is to craft delightful experiences, turning ordinary days into special occasions with unique, comforting sweets.</p>
-                    </div>
-
+                  ))}
                 </div>
             </div>
           </section>
@@ -64,7 +44,7 @@ const App = () => {
 
             <div className="content-wrapper">
 
-              <div className="testimonial-quote">
+              <div className="testimonial-quote" lang="en">
                 “Dulce Tentaciones consistently delivers pure joy. My go-to for happiness in a box!”
               </div>
 
@@ -79,4 +59,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default About;

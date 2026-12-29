@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../language';
 import './cssfiles/footer.css';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear(); // get year as we update the footer
+  const { text: { footer: text } } = useLanguage();
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="footer">
@@ -11,13 +13,13 @@ const Footer = () => {
 
         <div className="footer-right-group">
           <div className="footer-links">
-            <Link to="/PrivacyPolicy" className="nav-link">PRIVACY POLICY</Link>
+            <Link to="/PrivacyPolicy" className="nav-link">{text.privacy}</Link>
           </div>
         </div>
       </div>
       
       <div className="footer-bottom">
-        <p className="copyright-text">© {currentYear} Dulce Tentaciones. All rights reserved.</p>
+        <p className="copyright-text">© {currentYear} Dulce Tentaciones. {text.rights}</p>
       </div>
     </footer>
   );

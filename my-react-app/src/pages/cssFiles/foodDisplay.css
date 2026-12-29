@@ -81,6 +81,20 @@
     font-family: 'Lobster', cursive;
 }
 
+.product-order-button {
+    padding: 12px 20px;
+    border: 1px solid #C2185B;
+    border-radius: 8px;
+    color: #C2185B;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.product-order-button:hover {
+    background-color: #C2185B;
+    color: #FFFFFF;
+}
+
 .menu-message {
     text-align: center;
     font-size: 1.1rem;
