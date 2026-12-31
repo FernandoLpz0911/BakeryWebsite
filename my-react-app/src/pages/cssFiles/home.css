@@ -326,10 +326,3 @@
 .occasion-cta-button:hover {
     background-color: #E91E63;
 }
-
-.newsletter-description {
-    font-size: 0.9rem; 
-    max-width: 500px;
-    margin: 0 auto 15px; 
-    line-height: 1.4;
-}

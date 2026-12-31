@@ -59,15 +59,6 @@
   margin: 0;
 }
 
-.newsletter-email-input {
-    flex-grow: 1;
-    padding: 8px 18px;
-    border: none;
-    outline: none;
-    font-size: 1rem;
-    color: #333;
-}
-
 .footer-link {
     color: #FFFFFF;
     text-decoration: none;
